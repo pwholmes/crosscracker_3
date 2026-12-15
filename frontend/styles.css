@@ -1,0 +1,380 @@
+body {
+  font-family: monospace;
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+#page-title {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 16px 0 20px 0;
+  text-align: center;
+}
+#controls {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+#replay-speed-control {
+  display: none;
+  margin-top: 10px;
+  margin-bottom: 12px;
+}
+
+.mode-toggle-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-right: 20px;
+  vertical-align: middle;
+}
+
+.mode-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+#item-select {
+  min-width: 200px;
+  padding: 4px 8px;
+  margin: 0 10px;
+  font-size: 14px;
+}
+
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.toggle-slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #2196F3;
+  transition: 0.3s;
+  border-radius: 24px;
+}
+
+.toggle-slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.3s;
+  border-radius: 50%;
+}
+
+input:checked + .toggle-slider {
+  background-color: #4CAF50;
+}
+
+input:checked + .toggle-slider:before {
+  transform: translateX(26px);
+}
+#main {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 16px;
+  justify-content: center;
+  align-items: flex-start;
+}
+#grid-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+#status-progress-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+#status-message {
+  text-align: center;
+  margin-top: 0;
+  margin-bottom: 8px;
+  min-height: auto;
+}
+#status-message.status-solved {
+  color: green;
+}
+#status-message.status-failed {
+  color: red;
+}
+#status-message.status-error {
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+#save-solution {
+  padding: 5px 12px;
+  font-size: 15px;
+  font-weight: 700;
+  border: 3px double #2e7d32;
+  border-radius: 8px;
+  background: #f4fff4;
+  color: #1b5e20;
+  cursor: pointer;
+}
+
+#save-solution:hover:not(:disabled) {
+  background: #e8fbe8;
+}
+
+#save-solution:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+#init-progress {
+  margin: 0;
+  width: 150px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+#progress-text {
+  font-size: 14px;
+  color: #222222;
+  text-shadow: 0 0 4px #ffffff, 0 0 4px #ffffff;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translateX(-50%) translateY(-50%);
+  white-space: nowrap;
+}
+#progress-bar-container {
+  width: 100%;
+  height: 20px;
+  background-color: #e0e0e0;
+  border-radius: 10px;
+  overflow: visible;
+  border: 1px solid #ccc;
+  position: relative;
+}
+#progress-bar-fill {
+  height: 100%;
+  background-color: #4CAF50;
+  width: 0%;
+  transition: width 0.3s ease;
+  position: relative;
+  overflow: visible;
+  border-radius: 10px 0 0 10px;
+}
+#grid-container {
+  min-width: 220px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  margin-top: 12px;
+}
+#grid {
+  border-collapse: collapse;
+}
+#grid td {
+  border: 1px solid #333;
+  width: 36px;
+  height: 36px;
+  text-align: center;
+  vertical-align: middle;
+  font-weight: bold;
+  font-size: 18px;
+  position: relative;
+  background: #fff;
+}
+.cell-block {
+  background: #000 !important;
+  border-color: #000 !important;
+}
+.clue-number {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  font-size: 10px;
+  font-weight: normal;
+  color: #222;
+  line-height: 1;
+}
+.cell-letter {
+  display: inline-block;
+  line-height: 1;
+}
+
+.cell-cheated .cell-letter {
+  color: #c00000;
+}
+.cell-block .clue-number,
+.cell-block .cell-letter {
+  color: #000;
+}
+.clue-column {
+  flex: 1;
+  min-width: 240px;
+  max-width: 350px;
+}
+.clue-column h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  display: none;
+}
+#entries-across,
+#entries-down {
+  list-style: none;
+  padding: 0;
+}
+#entries-across li,
+#entries-down li {
+  margin: 6px 0;
+  font-size: 14px;
+}
+#log-section {
+  margin-top: 0px;
+  max-width: 1200px;
+  width: 100%;
+}
+
+#tally {
+  margin: 10px 0 0 0;
+  font-size: 14px;
+  text-align: center;
+  color: #222;
+  display: none;
+}
+
+.tally-sep {
+  margin: 0 10px;
+  color: #666;
+}
+#log-section h3 {
+  margin-top: 0;
+  margin-bottom: 8px;
+  text-align: center;
+  user-select: none;
+}
+#log {
+  background: #f6f6f6;
+  padding: 8px;
+  height: 200px;
+  overflow: auto;
+  border: 1px solid #ccc;
+}
+.entry-highlight {
+  background: #fffbcc;
+}
+.entry-correct {
+  background: #fffbcc;
+}
+.entry-incorrect {
+  background: #ffcc99;
+}
+.entry-fallback {
+  background: #ffcccc;
+}
+.entry-verified {
+  background: #ccffcc;
+}
+
+/* Modal styles */
+.modal {
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  min-width: 400px;
+  max-width: 600px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.modal-content h3 {
+  margin-top: 0;
+}
+
+.checkpoint-item {
+  padding: 10px;
+  margin: 5px 0;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  background: white;
+}
+
+.checkpoint-item:hover {
+  background: #f0f0f0;
+}
+
+.checkpoint-item.selected {
+  background: #e3f2fd;
+  border-color: #2196f3;
+}
+
+.checkpoint-name {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.checkpoint-details {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Confidence badges */
+.confidence-badge {
+  display: inline-block;
+  padding: 2px 6px;
+  margin-left: 8px;
+  border-radius: 3px;
+  font-size: 0.9em;
+  font-weight: bold;
+  cursor: help;
+}
+
+.conf-low {
+  background: #ff6b6b;
+  color: white;
+}
+
+.conf-medium {
+  background: #ffd93d;
+  color: #333;
+}
+
+.conf-high {
+  background: #51cf66;
+  color: white;
+}
+
+.conf-verified {
+  background: #999;
+  color: white;
+}
